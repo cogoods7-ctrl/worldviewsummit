@@ -207,19 +207,37 @@
   .etiquette-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(260px,1fr)); gap: 20px; margin-top: 30px; }
 
   /* ── STORE PAGE ── */
-  .store-filters { display: flex; gap: 10px; flex-wrap: wrap; margin: 46px 0 6px; }
-  .store-filter-btn { font-family: 'Josefin Sans', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; padding: 11px 22px; border: 1px solid var(--border); background: var(--warm-white); color: var(--slate); cursor: pointer; transition: all 0.2s; }
-  .store-filter-btn.active, .store-filter-btn:hover { background: var(--gold); color: #fff; border-color: var(--gold); }
-  .store-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(255px, 1fr)); gap: 28px; margin-top: 34px; }
-  .product-card { background: var(--warm-white); border: 1px solid var(--border); overflow: hidden; position: relative; transition: transform 0.25s, box-shadow 0.25s; }
-  .product-card:hover { transform: translateY(-5px); box-shadow: 0 14px 40px rgba(0,0,0,0.1); }
-  .product-image { height: 170px; background: linear-gradient(135deg, var(--gold-pale) 0%, var(--cream) 100%); display: flex; align-items: center; justify-content: center; font-size: 52px; position: relative; overflow: hidden; }
-  .coming-soon-ribbon { position: absolute; top: 16px; right: -34px; background: var(--navy); color: #fff; font-family: 'Josefin Sans', sans-serif; font-size: 9px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; padding: 5px 40px; transform: rotate(35deg); box-shadow: 0 2px 8px rgba(0,0,0,0.15); }
-  .product-info { padding: 20px 22px 24px; }
-  .product-name { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 700; color: var(--navy); margin-bottom: 3px; }
-  .product-category { font-family: 'Josefin Sans', sans-serif; font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); margin-bottom: 10px; }
-  .product-price { font-family: 'Josefin Sans', sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 16px; }
-  .product-btn { width: 100%; padding: 11px; font-family: 'Josefin Sans', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; background: #e6e6e6; color: #969696; border: none; cursor: not-allowed; text-align: center; }
+  .store-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 28px; }
+  .product-card { background: var(--warm-white); border: 1px solid var(--border); display: flex; flex-direction: column; }
+  .product-image { aspect-ratio: 1 / 1; background: linear-gradient(135deg, var(--gold-pale) 0%, var(--cream) 100%); overflow: hidden; }
+  .product-image img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .product-info { padding: 22px 22px 24px; display: flex; flex-direction: column; flex: 1; }
+  .product-category { font-family: 'Josefin Sans', sans-serif; font-size: 9px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
+  .product-name { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; color: var(--navy); line-height: 1.25; margin-bottom: 8px; }
+  .product-desc { font-size: 16px; line-height: 1.55; color: var(--slate); font-weight: 300; margin-bottom: 14px; }
+  .product-sizes { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
+  .product-sizes span { font-family: 'Josefin Sans', sans-serif; font-size: 10px; font-weight: 600; letter-spacing: 0.08em; color: var(--slate); border: 1px solid var(--border); padding: 4px 9px; }
+  .product-foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+  .product-price { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; color: var(--navy); }
+  .product-btn { font-family: 'Josefin Sans', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; background: var(--gold); color: var(--navy); padding: 12px 20px; text-decoration: none; white-space: nowrap; transition: background 0.2s; }
+  .product-btn:hover { background: var(--gold-light); }
+  /* placeholder cards: the framework, with no content until a product is filled in */
+  .product-card.is-placeholder .product-image { background: #ece7dd; }
+  .ph-bar { background: #ece7dd; height: 12px; margin-bottom: 10px; }
+  .ph-bar.w30 { width: 30%; height: 9px; } .ph-bar.w70 { width: 70%; height: 18px; margin-bottom: 14px; } .ph-bar.w90 { width: 90%; } .ph-bar.w60 { width: 60%; margin-bottom: 20px; }
+  .ph-foot { margin-top: auto; display: flex; justify-content: space-between; align-items: center; }
+  .ph-price { width: 60px; height: 20px; background: #ece7dd; }
+  .ph-btn { font-family: 'Josefin Sans', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: #9a9a9a; background: #e6e6e6; padding: 12px 20px; }
+  .store-status { font-family: 'Josefin Sans', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 26px; }
+  .store-notes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 56px; padding-top: 36px; border-top: 1px solid var(--border); }
+  .store-notes h4 { font-family: 'Josefin Sans', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--navy); margin-bottom: 8px; }
+  .store-notes p { font-size: 16px; line-height: 1.6; color: var(--slate); font-weight: 300; }
+  .store-notes a { color: var(--gold); cursor: pointer; text-decoration: underline; }
+  .order-banner { display: none; background: var(--navy); color: #fff; border-left: 3px solid var(--gold); padding: 20px 24px; margin-bottom: 32px; }
+  .order-banner.show { display: block; }
+  .order-banner strong { font-family: 'Playfair Display', serif; font-size: 20px; display: block; margin-bottom: 4px; }
+  .order-banner p { font-size: 16px; color: rgba(255,255,255,0.75); font-weight: 300; }
+
   footer { background: var(--deep); color: rgba(255,255,255,0.5); padding: 60px 40px 40px; border-top: 1px solid var(--border); }
   .footer-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 60px; margin-bottom: 40px; }
   .footer-brand { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; color: #fff; margin-bottom: 12px; }
@@ -360,9 +378,9 @@
     .roster-when { text-align: left; }
     .footer-about { margin-left: auto; margin-right: auto; }
 
-    /* Schedule + store filter tabs: tighter, still wrap */
+    /* Schedule tabs: tighter, still wrap */
     .schedule-tab { padding: 11px 14px; font-size: 9px; }
-    .store-filter-btn { padding: 9px 16px; font-size: 9px; }
+    .store-notes { grid-template-columns: 1fr; gap: 20px; }
     .guide-nav a { padding: 9px 14px; font-size: 9px; }
 
     /* Hero action buttons stack full-width for easy tapping */
@@ -748,12 +766,27 @@
 
 <div id="page-store" class="page">
   <div style="height:68px;background:var(--deep);"></div>
-  <section class="section section-dark" style="min-height:70vh;display:flex;align-items:center;">
-    <div class="section-inner" style="text-align:center;">
-      <div class="section-label" style="text-align:center;">2027 Summit Store</div>
-      <h2 class="section-title" style="text-align:center;">Coming Soon</h2>
-      <div class="divider" style="margin:24px auto 30px;"></div>
-      <p class="section-body" style="margin:0 auto;">Commemorative apparel and gear for the 2027 Worldview Summit are on the way. The Student Leadership Team is finalizing designs, pricing, and sizing — check back soon.</p>
+  <section class="section section-dark" style="padding-bottom:48px;">
+    <div class="section-inner">
+      <div class="section-label">2027 Summit Store</div>
+      <h2 class="section-title">Summit Merchandise</h2>
+      <div class="divider"></div>
+      <p class="section-body">Commemorative apparel and gear for the 2027 Worldview Summit. Each item is printed to order and shipped to your home.</p>
+    </div>
+  </section>
+  <section class="section section-cream">
+    <div class="section-inner">
+      <div id="order-banner" class="order-banner" role="status">
+        <strong>Thank you for your order!</strong>
+        <p>Your payment went through. A receipt from Stripe is on its way to the email you entered at checkout.</p>
+      </div>
+      <div id="store-status" class="store-status"></div>
+      <div id="store-grid" class="store-grid"></div>
+      <div class="store-notes">
+        <div><h4>Secure Checkout</h4><p>Payments are processed by Stripe. Card details are never handled by this website.</p></div>
+        <div><h4>Printed to Order</h4><p>Each item is made after you order it and shipped to the address you enter at checkout.</p></div>
+        <div><h4>Questions</h4><p>For help with an order, send us a message on the <a onclick="showPage('contact')">Contact</a> page.</p></div>
+      </div>
     </div>
   </section>
 </div>
@@ -1182,13 +1215,6 @@
   }
   function toggleMobileMenu() { document.getElementById('mobile-menu').classList.toggle('open'); }
   function closeMobileMenu() { document.getElementById('mobile-menu').classList.remove('open'); }
-  function filterStore(category, btn) {
-    document.querySelectorAll('.store-filter-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    document.querySelectorAll('.product-card').forEach(card => {
-      card.style.display = (category === 'all' || card.dataset.category === category) ? '' : 'none';
-    });
-  }
   function toggleDirectory() {
     const dir = document.getElementById('full-directory');
     const btn = document.getElementById('directory-toggle-btn');
@@ -1201,6 +1227,66 @@
     const el = document.getElementById(id);
     if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
+
+  /* ══════════════════════ SUMMIT STORE ══════════════════════
+     To add a product, fill in one of the entries below.
+       name         Product name, e.g. "2027 Summit Tee"
+       category     Short label above the name, e.g. "Apparel"
+       price        Shown as written, e.g. "$25"
+       description  One or two sentences
+       sizes        e.g. ["S", "M", "L", "XL"]  (leave [] for one-size items)
+       image        Image path or URL, e.g. "store/summit-tee.jpg"
+       paymentLink  The item's Stripe Payment Link, e.g. "https://buy.stripe.com/..."
+     A product goes live once it has a name, a price, and a paymentLink.
+     Until then it shows as a blank placeholder card. Add or remove
+     entries to change how many cards there are.
+  ═══════════════════════════════════════════════════════════ */
+  const STORE_PRODUCTS = [
+    { name: '', category: '', price: '', description: '', sizes: [], image: '', paymentLink: '' },
+    { name: '', category: '', price: '', description: '', sizes: [], image: '', paymentLink: '' },
+    { name: '', category: '', price: '', description: '', sizes: [], image: '', paymentLink: '' },
+  ];
+
+  function escHtml(v) {
+    return String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  }
+  function isLiveProduct(p) {
+    return Boolean(p.name && p.price && /^https:\/\/(buy\.stripe\.com|checkout\.stripe\.com)\//.test(p.paymentLink || ''));
+  }
+  function renderStore() {
+    const grid = document.getElementById('store-grid');
+    if (!grid) return;
+    let live = 0;
+    grid.innerHTML = STORE_PRODUCTS.map(p => {
+      if (!isLiveProduct(p)) {
+        return '<div class="product-card is-placeholder" aria-hidden="true"><div class="product-image"></div>' +
+          '<div class="product-info"><div class="ph-bar w30"></div><div class="ph-bar w70"></div><div class="ph-bar w90"></div><div class="ph-bar w60"></div>' +
+          '<div class="ph-foot"><div class="ph-price"></div><span class="ph-btn">Coming Soon</span></div></div></div>';
+      }
+      live++;
+      const img = p.image ? '<img src="' + escHtml(p.image) + '" alt="' + escHtml(p.name) + '" loading="lazy">' : '';
+      const sizes = (p.sizes && p.sizes.length) ? '<div class="product-sizes">' + p.sizes.map(z => '<span>' + escHtml(z) + '</span>').join('') + '</div>' : '';
+      return '<div class="product-card"><div class="product-image">' + img + '</div><div class="product-info">' +
+        (p.category ? '<div class="product-category">' + escHtml(p.category) + '</div>' : '') +
+        '<div class="product-name">' + escHtml(p.name) + '</div>' +
+        (p.description ? '<p class="product-desc">' + escHtml(p.description) + '</p>' : '') + sizes +
+        '<div class="product-foot"><span class="product-price">' + escHtml(p.price) + '</span>' +
+        '<a class="product-btn" href="' + escHtml(p.paymentLink) + '" rel="noopener">Buy Now</a></div></div></div>';
+    }).join('');
+    document.getElementById('store-status').textContent = live ? '' : 'Merchandise coming soon';
+    document.getElementById('store-status').style.display = live ? 'none' : '';
+  }
+  renderStore();
+
+  // Stripe Payment Links send buyers back to ?order=complete after paying
+  (function () {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('order') === 'complete') {
+      document.getElementById('order-banner').classList.add('show');
+      showPage('store');
+      history.replaceState(null, '', window.location.pathname);
+    }
+  })();
   fixWidows(document);
 </script>
 </body>
